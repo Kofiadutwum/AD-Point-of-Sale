@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADsmartshop user manual</title>
+<meta name="claude:search" content="The complete user manual for ADsmartshop, a point-of-sale system for shops, pharmacies and food businesses in Ghana. It explains setup, daily selling at the till, stock, customers, reports, the online storefront and the platform admin, with screenshots of each screen. It reads like a printed handbook with numbered steps and a section index.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm, practical handbook for shop people; plain words, numbered steps, nothing clever.
+   IDEA: the printed booklet that ships in the box with a till: part tabs, step lists, screen pictures.
+   PICTURE: the real screens, framed, beside the steps they illustrate.
+   COLOUR and TYPE: the product's own blue (#1e40af) and its sign-in orange on white; Figtree 800 for titles.
+   LAYOUT: sticky section index on the left above 900px; one reading column; parts start on a new page when printed. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#172033,#e6eaf2);--soft:light-dark(#5a6478,#a3adbf);
+  --line:light-dark(#dfe3ea,#2a3346);--panel:light-dark(#f4f6fa,#161d2c);--blue:light-dark(#1e40af,#8aa6ff);
+  --orange:light-dark(#c2410c,#ff9a5c);--tip:light-dark(#eef4ff,#17223a);--warn:light-dark(#fff4ec,#2b1d14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.cover{background:#1e40af;color:#fff;padding:clamp(36px,6vw,80px) max(5vw,16px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.cover h1{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
+.cover p{margin:0 0 10px;font-size:17px;max-width:60ch;opacity:.95}
+.cover .meta{font-size:14px;opacity:.8}
+.cover .shot{background:#fff;border-radius:14px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.35);transform:rotate(1.2deg)}
+.cover .shot img{display:block;width:100%;border-radius:8px}
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.roles a{display:block;background:rgba(255,255,255,.12);color:#fff;text-decoration:none;border-radius:10px;padding:12px 14px;font-weight:600;line-height:1.3}
+.roles a span{display:block;font-weight:400;font-size:13.5px;opacity:.85;margin-top:3px}
+.roles a:hover,.roles a:focus-visible{background:rgba(255,255,255,.22);outline:2px solid #fff}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;max-width:1240px;margin:0 auto;padding:40px max(5vw,16px) 80px}
+nav.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;font-size:14.5px;border-right:1px solid var(--line);padding-right:18px}
+nav.toc b{display:block;margin:14px 0 4px;font-size:13px;color:var(--soft);font-weight:600}
+nav.toc a{display:block;padding:3px 0;text-decoration:none;color:var(--ink)}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--blue);text-decoration:underline}
+main{max-width:760px}
+.part{border-top:3px solid var(--blue);padding-top:18px;margin-top:56px}
+.part:first-child{margin-top:0}
+.part>.tag{display:inline-block;background:var(--blue);color:#fff;font-weight:600;font-size:13.5px;border-radius:6px;padding:2px 10px}
+h2{font-weight:800;font-size:clamp(28px,3.6vw,38px);line-height:1.1;margin:10px 0 8px;text-wrap:balance}
+h3{font-weight:800;font-size:22px;line-height:1.2;margin:38px 0 8px}
+h4{font-size:17px;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:18px;color:var(--soft)}
+ol,ul{padding-left:1.3em;margin:0 0 14px}
+li{margin:4px 0}
+ol.steps{counter-reset:s;list-style:none;padding:0}
+ol.steps>li{counter-increment:s;position:relative;padding-left:40px;margin:10px 0}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.btn{display:inline-block;font-weight:600;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:0 6px;white-space:nowrap}
+code{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:.92em;overflow-wrap:anywhere}
+figure{margin:18px 0 24px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);break-inside:avoid}
+figure img{display:block;width:100%;height:auto;background:#fff}
+figure.narrow{max-width:520px}
+figcaption{font-size:14px;color:var(--soft);padding:8px 12px;border-top:1px solid var(--line)}
+.note{border-left:4px solid var(--blue);background:var(--tip);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.note.warn{border-color:var(--orange);background:var(--warn)}
+.note p:last-child{margin:0}
+table{border-collapse:collapse;width:100%;margin:12px 0 20px;font-size:15px}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+th{font-weight:700}
+td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid2 figure{margin:8px 0}
+footer{border-top:1px solid var(--line);margin-top:60px;padding-top:16px;font-size:14px;color:var(--soft)}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}nav.toc{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);padding:0 0 14px;margin-bottom:24px;columns:2;column-gap:24px}nav.toc b{break-after:avoid}}
+@media(max-width:700px){.cover{grid-template-columns:minmax(0,1fr)}.cover .shot{transform:none}.roles{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}nav.toc{columns:1}}
+@media print{
+  :root{color-scheme:light}
+  body{font-size:11.5pt;background:#fff;color:#111}
+  nav.toc,.roles{display:none}
+  .wrap{display:block;padding:0;max-width:none}
+  main{max-width:none}
+  .cover{-webkit-print-color-adjust:exact;print-color-adjust:exact;break-after:page}
+  .part{break-before:page;margin-top:0}
+  h3,h4{break-after:avoid}
+  figure{break-inside:avoid;max-width:15cm}
+  a{color:#111;text-decoration:none}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="cover">
+  <div>
+    <h1>ADsmartshop user manual</h1>
+    <p>Everything you need to set up a shop, sell at the till, look after stock and customers, sell online, and run the platform. Each part is written for one kind of reader; read the part that is yours.</p>
+    <p class="meta">Version of 8 December 2026. Screenshots come from test shops ("dummy" shops), so names, prices and dates in them are examples.</p>
+    <div class="roles">
+      <a href="#setup">Getting started<span>Set up a new shop, step by step</span></a>
+      <a href="#owners">Owners and managers<span>Products, stock, staff, reports</span></a>
+      <a href="#cashiers">Cashiers<span>Selling, payments, returns, shifts</span></a>
+      <a href="#customers">Customers<span>The shop's web page and online orders</span></a>
+    </div>
+  </div>
+  <div class="shot"><img src="img/30-sell-cart.jpg" alt="The selling screen with one item in the cart, the total and the change due" width="800" height="868"></div>
+</header>
+
+<div class="wrap">
+<nav class="toc" aria-label="Manual sections">
+  <b>Getting started</b>
+  <a href="#setup">Setting up a new shop</a>
+  <a href="#signin">Signing in</a>
+  <a href="#home">The home screen</a>
+  <b>Owners and managers</b>
+  <a href="#owners">Overview</a>
+  <a href="#settings">Shop settings</a>
+  <a href="#staff">Staff and roles</a>
+  <a href="#devices">Tills and devices</a>
+  <a href="#products">Products</a>
+  <a href="#import">Importing from CSV</a>
+  <a href="#stock">Stock</a>
+  <a href="#purchasing">Suppliers and orders</a>
+  <a href="#customers-admin">Customers and credit</a>
+  <a href="#money">Quotes, invoices, expenses</a>
+  <a href="#growth">Promotions and loyalty</a>
+  <a href="#layaway">Layaway and special orders</a>
+  <a href="#storefront">Storefront and online orders</a>
+  <a href="#payments">Paystack and integrations</a>
+  <a href="#reports">Dashboard and reports</a>
+  <a href="#billing">Billing and your plan</a>
+  <a href="#food">Food businesses</a>
+  <a href="#pharmacy">Pharmacies</a>
+  <a href="#security">Security</a>
+  <b>Cashiers</b>
+  <a href="#cashiers">Overview</a>
+  <a href="#till-signin">Starting at the till</a>
+  <a href="#shift">Shifts and cash</a>
+  <a href="#selling">Making a sale</a>
+  <a href="#paying">Taking payment</a>
+  <a href="#receipts">Receipts</a>
+  <a href="#returns">Returns and exchanges</a>
+  <a href="#offline">Selling without internet</a>
+  <b>Customers</b>
+  <a href="#customers">The shop's web page</a>
+  <a href="#ordering">Ordering online</a>
+  <b>Platform owner</b>
+  <a href="#platform">Running the platform</a>
+  <a href="#admin">The admin pages</a>
+  <a href="#launch">Going live</a>
+  <b>Reference</b>
+  <a href="#limits">Limits</a>
+  <a href="#trouble">When something goes wrong</a>
+  <a href="#glossary">Words used here</a>
+</nav>
+
+<main>
+
+<section class="part" id="setup">
+  <span class="tag">Part 1 · Getting started</span>
+  <h2>Setting up a new shop</h2>
+  <p class="lead">A shop is ready to sell in about an hour: create it, set a password, add staff and products, register a till, then sell.</p>
+
+  <h3>1. Create the shop</h3>
+  <p>There are two ways.</p>
+  <h4>A. The owner signs up for a free trial</h4>
+  <ol class="steps">
+    <li>On the ADsmartshop website choose <span class="btn">Start a free trial</span>, or open <code>/signup</code>.</li>
+    <li>Fill in the shop name, the web address you want (letters, numbers and dashes, for example <code>kofi-mart</code>), the type of shop (shop or supermarket, pharmacy, or food), your name, email, phone and a password.</li>
+    <li>We send one code to your phone and one to your email. Type both on the next screen. Your 14-day trial starts at once; no card is needed.</li>
+  </ol>
+  <div class="grid2">
+    <figure><img src="img/01-landing.jpg" alt="The ADsmartshop landing page" loading="lazy" width="800" height="500"><figcaption>The landing page. <span class="btn">Shop sign in</span> is top right.</figcaption></figure>
+    <figure><img src="img/02-signup.jpg" alt="The free trial sign-up form" loading="lazy" width="800" height="500"><figcaption>Sign-up form for the 14-day free trial.</figcaption></figure>
+  </div>
+  <h4>B. The platform owner creates the shop</h4>
+  <p>The platform owner fills in <strong>Create a shop</strong> on the admin page (see <a href="#admin">The admin pages</a>). The owner then receives an activation link.</p>
+  <ol class="steps">
+    <li>Open the activation link. It works once and lasts 72 hours.</li>
+    <li>Choose a password (at least 12 characters) and, if you like, a 4–6 digit till PIN.</li>
+    <li>You arrive at your shop's home screen.</li>
+  </ol>
+
+  <h3>2. First things to set (owner)</h3>
+  <p>Do these once, in this order. Each has its own section in Part 2.</p>
+  <ol class="steps">
+    <li><a href="#settings">Shop settings</a>: name, address, phone, whether prices include tax, when the business day ends, receipt footer.</li>
+    <li><a href="#staff">Staff</a>: add a manager and cashiers. Each gets an invite link and sets a PIN.</li>
+    <li><a href="#products">Products</a>: add them one by one, or <a href="#import">import a CSV file</a> from a spreadsheet.</li>
+    <li><a href="#stock">Opening stock</a>: enter what is on your shelves today (Receive stock, or the opening stock CSV).</li>
+    <li><a href="#devices">Register a till</a>: on the phone, tablet or computer you sell from, open <strong>Devices</strong> and choose <span class="btn">Use this device as Till 1</span>.</li>
+    <li>Optional: <a href="#storefront">publish your storefront</a>, <a href="#payments">connect Paystack</a>, set up <a href="#growth">loyalty</a>.</li>
+  </ol>
+  <div class="note"><p><strong>Tip:</strong> turn on <a href="#security">two-step sign-in</a> for the owner account on the first day. It stops anyone who learns your password from getting in.</p></div>
+</section>
+
+<section id="signin">
+  <h3>Signing in</h3>
+  <p>Every shop has its own address: <code>yourdomain/your-shop</code> for the public page, and <code>yourdomain/your-shop/login</code> for staff.</p>
+  <table class="stack"><thead><tr><th>Who</th><th>How they sign in</th><th>How long it lasts</th></tr></thead><tbody>
+    <tr><td>Owner, manager, accountant, stock clerk</td><td>Email or phone and password at <code>/your-shop/login</code>, plus the two-step code if it is on</td><td>30 days, renewed while in use</td></tr>
+    <tr><td>Cashier (anyone selling)</td><td>Tap their name and type their PIN on a registered till at <code>/your-shop/till</code></td><td>12 hours</td></tr>
+    <tr><td>Platform owner</td><td>Email and password at <code>/admin</code></td><td>Until they sign out</td></tr>
+  </tbody></table>
+  <figure class="narrow"><img src="img/07-login.jpg" alt="The shop sign-in page with email or phone and password" loading="lazy" width="800" height="500"><figcaption>Staff sign-in. <span class="btn">Use a till PIN instead</span> goes to the till PIN screen.</figcaption></figure>
+  <div class="note warn"><p>After 10 wrong passwords the account pauses for 15 minutes. A PIN locks after 5 wrong tries; a manager can unlock it from <strong>Staff</strong>.</p></div>
+</section>
+
+<section id="home">
+  <h3>The home screen</h3>
+  <p>After signing in you see one button for each part of the shop you are allowed to use. A cashier sees a few; an owner sees them all. Food features appear only for food shops, and the pharmacy report only for pharmacies.</p>
+  <figure><img src="img/08-home.jpg" alt="Owner home screen with buttons for every area of the shop" loading="lazy" width="800" height="500"><figcaption>The owner's home screen in a retail shop. <strong>Recent security events</strong> lists sign-in problems and device changes.</figcaption></figure>
+  <p>If your trial or plan is ending, a yellow bar at the top says how many days are left, with a link to <a href="#billing">Billing</a>. Every page has <span class="btn">← Home</span> at the top left.</p>
+</section>
+
+<section class="part" id="owners">
+  <span class="tag">Part 2 · Owners and managers</span>
+  <h2>Running the shop</h2>
+  <p class="lead">Everything an owner or manager sets up and checks. Managers can do almost everything an owner can, except shop settings, payment keys and integrations.</p>
+</section>
+
+<section id="settings">
+  <h3>Shop settings</h3>
+  <p>Home → <strong>Settings</strong>. Each section has its own <span class="btn">Save</span> button.</p>
+  <figure class="narrow"><img src="img/16-settings.jpg" alt="Shop settings form" loading="lazy" width="799" height="510"><figcaption>Shop settings: name, address, phones, tax and the business day.</figcaption></figure>
+  <ul>
+    <li><strong>Shop name, address, shop phone</strong>: printed on receipts and shown on your storefront.</li>
+    <li><strong>Manager phone</strong>: where the daily sales SMS and weekly stock SMS go, if you turn them on.</li>
+    <li><strong>Prices</strong>: "Include tax" means the shelf price is what the customer pays; "Add tax" adds tax on top at the till.</li>
+    <li><strong>Business day ends at</strong>: for shops open past midnight, sales before this time count for the day before.</li>
+    <li><strong>Receipts</strong>: tax number (TIN) and footer text, such as your return policy.</li>
+    <li><strong>Cash rounding</strong>: round cash totals to 5, 10, 50 pesewas or GHS 1. Card and MoMo amounts are never rounded.</li>
+    <li><strong>Negative stock</strong>: allow selling past zero (flagged for you to check), or block it.</li>
+    <li><strong>Shifts</strong>: require cashiers to open a shift with a cash count before selling.</li>
+    <li><strong>Limits</strong>: refunds, expenses, stock adjustments and cash differences above these amounts need a manager's PIN.</li>
+    <li><strong>Layaway and customer display</strong>: smallest deposit, cancellation fee, and the MoMo number shown to customers.</li>
+    <li><strong>Support access</strong>: let the platform's support team see your shop for a limited time when you need help.</li>
+  </ul>
+</section>
+
+<section id="staff">
+  <h3>Staff and roles</h3>
+  <p>Home → <strong>Staff</strong>. Each person gets a role, which sets what they can do; you can then tick or untick single permissions for one person.</p>
+  <table class="stack"><thead><tr><th>Role</th><th>What they do</th></tr></thead><tbody>
+    <tr><td>Owner</td><td>Everything, including settings, billing, Paystack and integrations. There is one owner.</td></tr>
+    <tr><td>Manager</td><td>Everything except shop settings and integrations. Approves refunds, discounts and adjustments with their PIN.</td></tr>
+    <tr><td>Cashier</td><td>Sells, takes payments, does returns, opens and closes shifts.</td></tr>
+    <tr><td>Stock clerk</td><td>Receives stock, counts, transfers, purchase orders. Never handles money.</td></tr>
+    <tr><td>Accountant</td><td>Dashboard, reports and exports, expenses, debt payments, invoices.</td></tr>
+  </tbody></table>
+  <h4>Add a staff member</h4>
+  <ol class="steps">
+    <li>On <strong>Staff</strong>, fill in their name and phone (or email), choose the role and branch, and add them.</li>
+    <li>They receive an invite link. When they open it they set a password and a 4–6 digit PIN.</li>
+    <li>Their status changes from "invited" to "active".</li>
+  </ol>
+  <figure class="narrow"><img src="img/15-staff.jpg" alt="Staff list with roles and status" loading="lazy" width="799" height="510"><figcaption>The staff list. <span class="btn">Manage</span> opens a person's role, permissions, branches, PIN unlock and deactivation.</figcaption></figure>
+  <p>The staff limit of your plan includes the owner. When someone leaves, open <span class="btn">Manage</span> and deactivate them; their past sales stay in the records.</p>
+</section>
+
+<section id="devices">
+  <h3>Tills and devices</h3>
+  <p>Selling happens on a registered till: a phone, tablet or computer the shop has approved. This stops anyone selling from home with a stolen PIN.</p>
+  <ol class="steps">
+    <li>On the device you will sell from, sign in as owner or manager.</li>
+    <li>Open Home → <strong>Devices</strong> and press <span class="btn">Use this device as Till 1</span> (or another till).</li>
+    <li>Staff can now sign in on that device with their PIN at the <strong>Till PIN screen</strong>.</li>
+  </ol>
+  <figure class="narrow"><img src="img/26-devices.jpg" alt="Till devices page with Till 1 and register and remove buttons" loading="lazy" width="800" height="868"><figcaption>Registering a till again moves it to the new device. <span class="btn">Remove device (lost or stolen)</span> stops a lost phone from selling.</figcaption></figure>
+  <p>Receipt numbers include the branch and till, like <code>B1-T1-000123</code>, so they never clash. Bigger plans allow more branches and tills.</p>
+</section>
+
+<section id="products">
+  <h3>Products</h3>
+  <p>Home → <strong>Products</strong> lists everything you sell. Search by name, SKU, barcode or category.</p>
+  <figure><img src="img/10-products.jpg" alt="Product list with search and Add product button" loading="lazy" width="800" height="500"><figcaption>The product list. Press a product to edit it, add photos, barcodes, units or more variants.</figcaption></figure>
+  <h4>Add a product</h4>
+  <ol class="steps">
+    <li>Press <span class="btn">Add product</span>.</li>
+    <li>Type the name, choose a category and tax, and choose <strong>Tracking</strong>: none, batch (with expiry dates, for medicine and food) or serial numbers (phones, appliances).</li>
+    <li>Set the selling unit (piece, tin, kg…), the price and the cost. Add the barcode, or scan it with the camera.</li>
+    <li>Tick <strong>Count stock for this item</strong> for goods you keep on shelves. Untick it for things made to order, like a plate of food; they are then always available and never "out of stock".</li>
+    <li>Tick <strong>Show on storefront</strong> to show it on your public web page.</li>
+    <li>Save. On the product's page you can add up to 5 photos; they are shrunk on the phone to about 30 KB each.</li>
+  </ol>
+  <figure class="narrow"><img src="img/11-product-new.jpg" alt="Add product form" loading="lazy" width="799" height="510"><figcaption>The Add product form.</figcaption></figure>
+  <h4>Units, variants, bundles and recipes</h4>
+  <ul>
+    <li><strong>Units</strong>: sell one item in several sizes, for example a tablet, a strip of 10 and a box of 100. Stock is always counted in the smallest unit.</li>
+    <li><strong>Variants</strong>: sizes or colours of one product, each with its own price, SKU and stock.</li>
+    <li><strong>Bundles and recipes</strong>: an item made of other items. Selling it takes the parts out of stock.</li>
+    <li><strong>Price lists</strong>: wholesale or special prices for some customers, and lower prices for larger quantities (Home → <strong>Price lists</strong>).</li>
+    <li><strong>Scale labels</strong>: barcodes printed by a weighing scale carry the weight or price; set the label format in Settings.</li>
+  </ul>
+</section>
+
+<section id="import">
+  <h3>Importing from CSV</h3>
+  <p>Moving from a spreadsheet or another system? Home → <strong>Import from CSV</strong> takes products, customers and opening stock.</p>
+  <ol class="steps">
+    <li>In Excel or Google Sheets, make the first row exactly the headers shown on the page (for products: <code>name,sku,barcode,price,cost,unit,allows_fractions,tracking,generic_name,prescription_only</code>). Save as CSV.</li>
+    <li>Choose what you are importing and the file, then press <span class="btn">Check file</span>. Every row is checked; nothing is saved yet. Errors list the line number.</li>
+    <li>Fix the errors, or tick <strong>Skip rows with errors</strong>, then press <span class="btn">Import</span>.</li>
+  </ol>
+  <figure class="narrow"><img src="img/25-import.jpg" alt="Import from CSV page with templates" loading="lazy" width="800" height="868"><figcaption>The import page shows the exact headers for each kind of file.</figcaption></figure>
+  <div class="note"><p>One file can have up to <strong>2,000 rows</strong> and 5 MB. Split a bigger file into parts and import them one after another. An import is all or nothing unless you choose to skip rows with errors.</p></div>
+</section>
+
+<section id="stock">
+  <h3>Stock</h3>
+  <h4>Receiving stock</h4>
+  <ol class="steps">
+    <li>Home → <strong>Receive stock</strong>. Choose the branch and, if you like, the supplier.</li>
+    <li>Scan or type each item's barcode or SKU, the quantity and the total cost. Batch items need a batch number and expiry date; serial items need one serial per unit.</li>
+    <li>Save. Stock goes up and the average cost is updated.</li>
+  </ol>
+  <figure class="narrow"><img src="img/12-receive.jpg" alt="Receive stock form" loading="lazy" width="799" height="510"><figcaption>Receive stock, one item per entry.</figcaption></figure>
+  <h4>The stock page</h4>
+  <p>Home → <strong>Stock</strong> shows items at or below their reorder level, the value of your stock, and the tools below.</p>
+  <figure><img src="img/13-stock.jpg" alt="Stock page with low stock list" loading="lazy" width="799" height="510"><figcaption>Low stock, with links to receive stock, purchase orders and barcode labels.</figcaption></figure>
+  <ul>
+    <li><strong>Transfers</strong>: send stock to another branch. The receiving branch confirms what arrived; anything short needs a reason.</li>
+    <li><strong>Counts</strong>: count what is on the shelf. You can keep selling during a count; only real differences are adjusted. Big differences need a manager.</li>
+    <li><strong>Adjustments</strong>: damaged, expired, stolen or found stock, with a reason.</li>
+    <li><strong>Barcode labels</strong>: print labels for items without barcodes.</li>
+  </ul>
+</section>
+
+<section id="purchasing">
+  <h3>Suppliers and purchase orders</h3>
+  <p>Home → <strong>Suppliers and orders</strong>.</p>
+  <ol class="steps">
+    <li>Add your suppliers (name, phone, payment terms, delivery time).</li>
+    <li>Let the system suggest purchase orders from low stock, recent sales and customer special orders. Edit them and send by WhatsApp or email.</li>
+    <li>When goods arrive, open the order and receive all or part of it. Receiving updates stock and cost.</li>
+    <li>Record the supplier's bill and payments, and return faulty goods to the supplier from the same page.</li>
+  </ol>
+</section>
+
+<section id="customers-admin">
+  <h3>Customers and credit</h3>
+  <p>Home → <strong>Customers</strong>. Search by name or phone; 50 are shown per page.</p>
+  <figure><img src="img/14-customers.jpg" alt="Customer list with store credit and account links" loading="lazy" width="799" height="510"><figcaption>Each customer has an <span class="btn">Account</span> page with purchases, balance and payments.</figcaption></figure>
+  <ul>
+    <li><strong>Credit sales</strong>: set a credit limit on the customer's account. At the till choose "On credit". Going over the limit needs a manager.</li>
+    <li><strong>Debt payments</strong>: on the customer's account, record a payment. The receipt shows the new balance.</li>
+    <li><strong>Who owes</strong>: everyone with a balance, oldest debt first. Customers who agreed can get an SMS reminder.</li>
+    <li><strong>Store credit</strong>: give credit for a refund or goodwill; it is spent like money at the till.</li>
+  </ul>
+</section>
+
+<section id="money">
+  <h3>Quotes, invoices and expenses</h3>
+  <ul>
+    <li><strong>Quotes</strong>: price a list of items for a customer, valid for some days. Share the link; it opens without sign-in and can be printed as PDF. Turn it into a sale at the till.</li>
+    <li><strong>Invoices</strong>: for business customers paying later, with their address and TIN. Payments are recorded against the invoice.</li>
+    <li><strong>Expenses</strong>: record money paid out (transport, electricity…), from the till's cash or another method. Large expenses need a manager.</li>
+  </ul>
+</section>
+
+<section id="growth">
+  <h3>Promotions, coupons, loyalty and gift cards</h3>
+  <p>Home → <strong>Promotions and loyalty</strong>.</p>
+  <figure class="narrow"><img src="img/20-promotions.jpg" alt="Promotions and loyalty page" loading="lazy" width="799" height="510"><figcaption>Promotions, coupons, loyalty points and gift cards on one page.</figcaption></figure>
+  <ul>
+    <li><strong>Promotions</strong> apply by themselves at the till: percent or amount off, buy X get Y, N for a price, or money off a big basket. Limit them by date, day, hours (happy hour) or branch. Each item gets its single best promotion.</li>
+    <li><strong>Coupons</strong>: a code the customer gives at the till, with a limit on uses.</li>
+    <li><strong>Loyalty points</strong>: customers earn points on what they pay and spend them later. Points can expire after a set number of months; returns take points back.</li>
+    <li><strong>Gift cards</strong>: make a gift-card product; selling it prints a code. The card can be spent in parts.</li>
+    <li><strong>Promotional SMS</strong> (Home → <strong>Promotional SMS</strong>): write a message, see the cost, then send. It goes only to customers who agreed, never between 9 pm and 7 am, and every message carries a stop link.</li>
+    <li><strong>Staff commission</strong>: set commission by product, category, person or shop default, and see what each person earned.</li>
+  </ul>
+</section>
+
+<section id="layaway">
+  <h3>Layaway and special orders</h3>
+  <p>Home → <strong>Layaway and special orders</strong>.</p>
+  <ul>
+    <li><strong>Layaway</strong>: the customer pays a deposit (at least your set minimum); the items are held for them, and they pay the rest in parts. Held items cannot be sold to anyone else. When fully paid the customer gets an SMS and collects; collecting makes the sale.</li>
+    <li><strong>Special order</strong>: items you do not have yet. They are added to your suggested purchase orders, and the customer gets an SMS when the goods arrive.</li>
+    <li>Cancelling needs a manager. The deposit is refunded less your cancellation fee, as store credit or cash (your choice in Settings).</li>
+  </ul>
+</section>
+
+<section id="storefront">
+  <h3>Storefront and online orders</h3>
+  <p>Your storefront is a public web page built from your products: <code>yourdomain/your-shop</code>. Customers browse, message you on WhatsApp, call, or order online.</p>
+  <ol class="steps">
+    <li>On each product you want to show, tick <strong>Show on storefront</strong>.</li>
+    <li>Home → <strong>Storefront</strong>: write about your shop, your WhatsApp number, opening hours and colour. Choose whether to show prices and stock.</li>
+    <li>Press <span class="btn">Publish storefront</span>. Print the QR code on flyers, or share the link.</li>
+  </ol>
+  <figure><img src="img/17-storefront-admin.jpg" alt="Storefront settings with publish button, QR code and visit counts" loading="lazy" width="799" height="510"><figcaption>The storefront page: publish or hide, the link and QR code, and 30-day visit counts.</figcaption></figure>
+  <h4>Taking online orders</h4>
+  <ol class="steps">
+    <li>On the same page, under <strong>Online orders</strong>, tick <strong>Take online orders</strong>. Set how long unpaid orders wait (for example 60 minutes), the delivery fee, and your bank or MoMo transfer details.</li>
+    <li>To take card and MoMo payments online, also <a href="#payments">connect Paystack</a>.</li>
+    <li>New orders appear in Home → <strong>Online orders</strong>, and you get an SMS.</li>
+  </ol>
+  <figure><img src="img/21-online-orders.jpg" alt="Online orders list" loading="lazy" width="800" height="500"><figcaption>Online orders, with how each customer will collect and pay.</figcaption></figure>
+  <h4>Handling an order</h4>
+  <ol class="steps">
+    <li>Open the order. If the customer pays by transfer, check the money arrived (and the screenshot they uploaded), type the reference and press <span class="btn">Money arrived: confirm</span>. Paystack payments confirm by themselves.</li>
+    <li>When it is packed, press <span class="btn">Mark ready</span> (or <span class="btn">Out for delivery</span>). The customer gets an SMS each time.</li>
+    <li>When the customer has it, press <span class="btn">Handed over: record the sale</span> on a till. The sale is recorded and the held stock released.</li>
+    <li>To cancel, open <span class="btn">Cancel order</span> and give a reason. Refund paid money from Paystack or by transfer back.</li>
+  </ol>
+  <figure class="narrow"><img src="img/22-online-order.jpg" alt="One online order waiting for transfer confirmation" loading="lazy" width="800" height="868"><figcaption>An order paid by transfer, waiting for the shop to confirm the money.</figcaption></figure>
+  <p>Unpaid orders lapse after your set time and their items go back on sale. Items that do not count stock (made to order) are always available online.</p>
+</section>
+
+<section id="payments">
+  <h3>Paystack and integrations (owner only)</h3>
+  <p>Home → <strong>Payments and integrations</strong>.</p>
+  <figure><img src="img/19-integrations.jpg" alt="Payments and integrations page with the Paystack secret key field" loading="lazy" width="799" height="510"><figcaption>Connect your own Paystack account. Money goes straight to your Paystack balance and bank.</figcaption></figure>
+  <h4>Connect Paystack</h4>
+  <ol class="steps">
+    <li>Open a Paystack account for your business (paystack.com) and finish their checks.</li>
+    <li>In Paystack, go to Settings → API Keys and copy the <strong>secret key</strong> (it starts with <code>sk_live_</code>).</li>
+    <li>Paste it here and press <span class="btn">Connect Paystack</span>. It is stored encrypted and never shown again.</li>
+    <li>Copy the webhook address this page shows into Paystack's webhook setting.</li>
+  </ol>
+  <p>Once connected, cashiers can charge card or MoMo at the till (the customer scans a QR code on their phone), and customers can pay online orders.</p>
+  <h4>API keys, webhooks and your own domain</h4>
+  <ul>
+    <li><strong>API keys</strong>: let another system (accounting software, a website) read products, stock, sales or orders. A key is shown once; revoke it any time.</li>
+    <li><strong>Webhooks</strong>: a message is sent to your system when a sale completes, stock runs low, or an online order arrives.</li>
+    <li><strong>Your shop address</strong>: use <code>your-shop.yourdomain</code>, or your own domain (add the DNS record shown, then press <span class="btn">Check</span>).</li>
+  </ul>
+</section>
+
+<section id="reports">
+  <h3>Dashboard and reports</h3>
+  <figure><img src="img/09-dashboard.jpg" alt="Dashboard with today's sales tiles and negative stock list" loading="lazy" width="800" height="500"><figcaption>The dashboard: today's sales, payments by method, takings per till, and stock that needs attention.</figcaption></figure>
+  <ul>
+    <li><strong>Dashboard</strong>: today's sales, number of sales, average sale, discounts and tax; payments by method; takings by till; low and negative stock.</li>
+    <li><strong>Sales</strong>: every sale with its receipt number and cashier.</li>
+    <li><strong>Export data</strong>: download products, customers, stock, sales, payments, customer accounts, expenses, a daily accounting summary, or a <strong>general journal</strong> ready for QuickBooks, Xero or Sage. Amounts are in cedis; every download is recorded.</li>
+    <li><strong>SMS reports</strong>: a daily sales SMS and a weekly stock SMS to the manager phone (turn on in Settings).</li>
+    <li><strong>Food report</strong> and <strong>Pharmacy report</strong>: see the next sections.</li>
+  </ul>
+  <figure class="narrow"><img src="img/24-export.jpg" alt="Export data page with download buttons and date ranges" loading="lazy" width="800" height="868"><figcaption>Export data. Dated files cover up to a year at a time.</figcaption></figure>
+</section>
+
+<section id="billing">
+  <h3>Billing and your plan</h3>
+  <p>Home → <strong>Billing</strong> shows your plan and when it ends, and lets you pay for a year by card or MoMo through Paystack.</p>
+  <figure><img src="img/18-billing.jpg" alt="Billing page with Starter, Standard and Pro plans" loading="lazy" width="800" height="500"><figcaption>Plans are billed yearly. Card renewal is optional and needs your consent; you can turn it off.</figcaption></figure>
+  <p>You get reminders 30, 7 and 1 days before your plan ends. After the end there is a short grace period, then the shop becomes read-only: you can view and export everything but not sell until you renew. No data is deleted.</p>
+</section>
+
+<section id="food">
+  <h3>Food businesses</h3>
+  <p>Food shops (chop bars, restaurants, fast food) get extra screens.</p>
+  <figure><img src="img/36-food-home.jpg" alt="Food shop home screen with kitchen, tables and food settings buttons" loading="lazy" width="800" height="868"><figcaption>A food shop's home screen, with the kitchen, tables and food settings.</figcaption></figure>
+  <h4>Choose how you serve</h4>
+  <p>Home → <strong>Food settings</strong>. For each branch tick one or more:</p>
+  <ul>
+    <li><strong>Counter</strong>: customers pay first and collect by order number, shown on a Ready board screen.</li>
+    <li><strong>Quick serve</strong>: pay and go.</li>
+    <li><strong>Table</strong>: waiters open tickets for tables; the bill is paid at the end and can be split.</li>
+  </ul>
+  <figure class="narrow"><img src="img/39-food-settings.jpg" alt="Food settings with takeaway pack and service modes" loading="lazy" width="800" height="868"><figcaption>Food settings: the takeaway pack fee and service modes per branch. <span class="btn">Create board link</span> makes the Ready board link for a customer-facing screen.</figcaption></figure>
+  <h4>The kitchen</h4>
+  <ul>
+    <li><strong>Kitchen</strong>: orders being prepared and ready, with a packing check for takeaway and delivery. An order cannot be handed over until every item is ticked.</li>
+    <li><strong>Kitchen stations</strong>: one screen per station (kitchen, bar, grill), oldest first, coloured by waiting time. Kitchen tickets also print through the print helper, even when the internet is down.</li>
+    <li><strong>Tables</strong>: add tables, open tickets, add items, send to the kitchen and take payment. Voiding an item already sent needs a manager.</li>
+  </ul>
+  <figure class="narrow"><img src="img/38-tables.jpg" alt="Tables page with named tickets and table setup" loading="lazy" width="800" height="868"><figcaption>Tables: open a named ticket, add tables, and set a service charge.</figcaption></figure>
+  <h4>More for food</h4>
+  <ul>
+    <li><strong>Add-ons</strong>: choices like Protein (choose 1), Extras or Pepper level, each with a price.</li>
+    <li><strong>Combos</strong>: meals with choices and upgrades.</li>
+    <li><strong>Sell by amount</strong>: "GHS 20 of jollof"; record pots cooked and check sales against them in <strong>Kitchen stock</strong>.</li>
+    <li><strong>Sold out</strong>: mark an item sold out for the rest of the day at every till.</li>
+    <li><strong>Sales channels</strong>: delivery apps, phone and WhatsApp orders, each with its own prices and commission; <strong>App payouts</strong> matches what each app paid.</li>
+    <li><strong>Production</strong>: record what the kitchen made from ingredients.</li>
+    <li><strong>Food report</strong>: orders by hour, best and slowest items, channels after commission, waste and kitchen times.</li>
+  </ul>
+</section>
+
+<section id="pharmacy">
+  <h3>Pharmacies</h3>
+  <ul>
+    <li><strong>Batches and expiry</strong>: every batch has an expiry date. The till sells the earliest-expiring batch first and will not sell expired stock.</li>
+    <li><strong>Prescription-only medicine</strong>: mark it on the product. Selling it needs a prescription record (patient, prescriber, facility, date) and a pharmacist's permission or PIN. A licensed chemical seller can be set to OTC only, which blocks it entirely.</li>
+    <li><strong>Generic names</strong>: search by generic name at the till.</li>
+    <li><strong>Pharmacy report</strong>: stock expiring within 90 days and its value, and prescription records.</li>
+  </ul>
+  <figure><img src="img/40-pharmacy-report.jpg" alt="Pharmacy report with stock expiring within 90 days" loading="lazy" width="800" height="868"><figcaption>The pharmacy report lists each batch close to expiry, with its value at cost.</figcaption></figure>
+</section>
+
+<section id="security">
+  <h3>Security</h3>
+  <ul>
+    <li><strong>Two-step sign-in</strong>: Home → <strong>Two-step sign-in</strong>. Scan the code with an authenticator app (Google Authenticator, Microsoft Authenticator) and keep the recovery codes somewhere safe.</li>
+    <li><strong>Recent security events</strong> on Home: failed sign-ins, PIN lockouts, device changes.</li>
+    <li><strong>Approvals</strong>: refunds, big discounts and stock adjustments above your limits need a manager's PIN. Nobody approves their own request.</li>
+    <li><strong>Audit log</strong>: important actions are recorded with who did them and when.</li>
+    <li>Your shop's data is kept apart from every other shop's by the database itself.</li>
+  </ul>
+</section>
+
+<section class="part" id="cashiers">
+  <span class="tag">Part 3 · Cashiers</span>
+  <h2>Selling at the till</h2>
+  <p class="lead">A cashier's day: sign in, open the drawer, sell, take payment, print or send the receipt, handle a return, and close up.</p>
+</section>
+
+<section id="till-signin">
+  <h3>Starting at the till</h3>
+  <ol class="steps">
+    <li>On the shop's till device, open the <strong>Till PIN screen</strong> (or <code>/your-shop/till</code>).</li>
+    <li>Tap your name, type your PIN, and press <span class="btn">Start selling</span>.</li>
+  </ol>
+  <div class="grid2">
+    <figure><img src="img/27-till-pin.jpg" alt="Till PIN screen: choose who is selling and type the PIN" loading="lazy" width="800" height="868"><figcaption>"Who is selling?" then the PIN.</figcaption></figure>
+    <figure><img src="img/28-cashier-home.jpg" alt="Cashier home screen with Sell, Customers, Shift and cash, Quotes, Returns" loading="lazy" width="800" height="868"><figcaption>A cashier's home screen.</figcaption></figure>
+  </div>
+  <p>If the screen says "This device is not registered as a till", ask a manager to register it (see <a href="#devices">Tills and devices</a>). A PIN session ends after 12 hours; sign in again.</p>
+</section>
+
+<section id="shift">
+  <h3>Shifts and cash</h3>
+  <ol class="steps">
+    <li>Home → <strong>Shift and cash</strong>. Count the cash in the drawer, type it, and press <span class="btn">Open shift</span>.</li>
+    <li>During the day, cash paid in or out (an expense, a safe drop) is recorded here.</li>
+    <li>At the end, count the drawer again and close the shift. You see what was expected, what you counted, and any difference. A difference above the shop's limit needs a manager.</li>
+  </ol>
+  <figure class="narrow"><img src="img/33-shift.jpg" alt="Shift page with opening cash and Open shift button" loading="lazy" width="800" height="868"><figcaption>Opening a shift with the starting cash.</figcaption></figure>
+</section>
+
+<section id="selling">
+  <h3>Making a sale</h3>
+  <ol class="steps">
+    <li>Home → <strong>Sell</strong>.</li>
+    <li>Scan the barcode with a scanner, press <span class="btn">Camera</span> to scan with the phone's camera, or type part of the name and pick from the list.</li>
+    <li>Change the quantity in the cart if needed; press <strong>×</strong> to remove a line.</li>
+    <li>Optional: find the customer by phone or name (for credit, loyalty or their prices), and type a coupon code.</li>
+  </ol>
+  <div class="grid2">
+    <figure><img src="img/29-sell-search.jpg" alt="Searching for Milo at the till shows matching items with prices" loading="lazy" width="800" height="868"><figcaption>Typing "Milo 2" lists matching items.</figcaption></figure>
+    <figure><img src="img/30-sell-cart.jpg" alt="The cart with one item, total, cash received and change due" loading="lazy" width="800" height="868"><figcaption>The cart, total, payment and change.</figcaption></figure>
+  </div>
+  <p>Discounts need the "give discount" permission; large ones need a manager's PIN. Promotions apply by themselves.</p>
+</section>
+
+<section id="paying">
+  <h3>Taking payment</h3>
+  <ul>
+    <li><strong>Cash</strong>: type what the customer gave. The change shows straight away.</li>
+    <li><strong>Mobile money, card terminal, bank transfer</strong>: choose it, type the amount and the reference (transaction ID).</li>
+    <li><strong>Split payment</strong>: part cash, part another method.</li>
+    <li><strong>Store credit, on credit, gift card, loyalty points</strong>: choose the customer first (not needed for a gift card).</li>
+    <li><strong>Charge with Paystack (card or MoMo)</strong>, if the shop connected Paystack: a QR code appears; the customer scans it and pays on their own phone. The sale completes by itself when Paystack confirms the money.</li>
+  </ul>
+  <p>Press <span class="btn">Complete sale</span>.</p>
+  <figure class="narrow"><img src="img/31-sale-done.jpg" alt="Sale complete screen with receipt number and change" loading="lazy" width="800" height="867"><figcaption>Sale complete: receipt number, change, print and share, and <span class="btn">New sale</span>.</figcaption></figure>
+</section>
+
+<section id="receipts">
+  <h3>Receipts</h3>
+  <ul>
+    <li><span class="btn">Print 80 mm</span> or <span class="btn">Print 58 mm</span> for thermal printers (through the print helper, or the browser's print).</li>
+    <li><span class="btn">Share on WhatsApp</span> sends a receipt link; the customer opens it without signing in.</li>
+    <li>Reprints are recorded.</li>
+  </ul>
+  <div class="grid2">
+    <figure><img src="img/32-receipt.jpg" alt="Receipt print view with print and share buttons" loading="lazy" width="800" height="868"><figcaption>The receipt in the shop, with print and share.</figcaption></figure>
+    <figure><img src="img/35-receipt-public.jpg" alt="The receipt as the customer sees it from the link" loading="lazy" width="800" height="868"><figcaption>What the customer sees from the link.</figcaption></figure>
+  </div>
+</section>
+
+<section id="returns">
+  <h3>Returns and exchanges</h3>
+  <ol class="steps">
+    <li>Home → <strong>Returns</strong>. Type the receipt number (for example <code>B1-T1-000123</code>) and press <span class="btn">Find</span>.</li>
+    <li>Choose the items and quantities coming back, and their condition (can be resold, or damaged).</li>
+    <li>Choose how to refund: the original method, cash, or store credit. Refunds above the shop's limit need a manager's PIN.</li>
+    <li>For an exchange, add the new items; the customer pays, or gets back, only the difference.</li>
+  </ol>
+  <figure class="narrow"><img src="img/34-returns.jpg" alt="Returns page with receipt number search" loading="lazy" width="800" height="868"><figcaption>Start a return from the receipt number.</figcaption></figure>
+  <p>An item cannot be returned twice. Returns without a receipt (if the shop allows them) give store credit only, need a manager, and are limited each month.</p>
+</section>
+
+<section id="offline">
+  <h3>Selling without internet</h3>
+  <p>The till keeps working when the internet drops. Use the <strong>Till PIN screen</strong> and its selling screen, which saves sales on the device.</p>
+  <ul>
+    <li>Sales are sent automatically when the connection returns, each exactly once, on the day they happened.</li>
+    <li>A till can sell offline for up to <strong>72 hours</strong> since it last connected; after that it asks to reconnect.</li>
+    <li>Paystack, loyalty points and gift cards need the internet.</li>
+    <li>Kitchen tickets still print through the print helper.</li>
+  </ul>
+  <h4>Customer display</h4>
+  <p>A second screen facing the customer can show the cart, the total and your MoMo number. On the till open <strong>Customer display</strong> to get a 6-digit code, and type it on the second screen at <code>/your-shop/display</code>.</p>
+  <figure class="narrow"><img src="img/06-display-pair.jpg" alt="Customer display pairing screen asking for the 6-digit code" loading="lazy" width="800" height="500"><figcaption>The customer display waiting for its pairing code.</figcaption></figure>
+</section>
+
+<section class="part" id="customers">
+  <span class="tag">Part 4 · Customers</span>
+  <h2>The shop's web page</h2>
+  <p class="lead">Shops share a link, or a QR code on a flyer. Customers can browse, ask on WhatsApp, call, or order online.</p>
+  <figure><img src="img/03-storefront.jpg" alt="A shop's public page with products, prices and Order online button" loading="lazy" width="800" height="500"><figcaption>A shop's storefront: search, WhatsApp, Order online, and products 40 per page.</figcaption></figure>
+  <ul>
+    <li>Search, or pick a category; use <span class="btn">Next →</span> for more products.</li>
+    <li>Press a product for its photos and description, then <span class="btn">Order on WhatsApp</span> (a message is written for you) or <span class="btn">Call</span>.</li>
+    <li>Prescription-only medicine shows "Ask at the pharmacy" and cannot be ordered online.</li>
+  </ul>
+</section>
+
+<section id="ordering">
+  <h3>Ordering online</h3>
+  <ol class="steps">
+    <li>Press <span class="btn">Order online</span>. Search, and set how many of each item you want. Your basket is kept while you search; the bar at the bottom shows the total.</li>
+    <li>Press <span class="btn">Checkout ↓</span>. Type your phone number and press <span class="btn">Send code</span>, then type the 6-digit SMS code and press <span class="btn">Confirm</span>. This is needed only the first time on that phone or browser.</li>
+    <li>Type your name, choose <strong>Pick up</strong> or <strong>Deliver</strong> (with your address), and how to pay.</li>
+    <li>Press <span class="btn">Place order</span>.</li>
+  </ol>
+  <div class="grid2">
+    <figure><img src="img/04-order.jpg" alt="Online order page listing items with quantity boxes" loading="lazy" width="800" height="500"><figcaption>Choose items and quantities.</figcaption></figure>
+    <figure><img src="img/05-checkout.jpg" alt="Checkout with phone code, name, pickup or delivery and payment" loading="lazy" width="800" height="500"><figcaption>Checkout: phone code, name, pickup or delivery, payment.</figcaption></figure>
+  </div>
+  <h4>Paying</h4>
+  <ul>
+    <li><strong>Pay now (card or MoMo)</strong>: you go to Paystack's secure page. If you close it, open your order page and press <span class="btn">Pay now</span> again.</li>
+    <li><strong>Bank or MoMo transfer</strong>: send the money to the details shown, using your order number (like <code>WEB-0001</code>) as the reference, then upload a screenshot on your order page. The shop confirms when the money arrives.</li>
+  </ul>
+  <p>Your order page shows its status, and you get an SMS when it is confirmed, ready, or out for delivery. Unpaid orders lapse after the shop's time limit (shown on the page, in Ghana time). Any delivery fee is paid on delivery.</p>
+  <p>To stop promotional SMS from a shop, use the stop link in any of its messages.</p>
+</section>
+
+<section class="part" id="platform">
+  <span class="tag">Part 5 · Platform owner</span>
+  <h2>Running the platform</h2>
+  <p class="lead">For the person who runs ADsmartshop for many shops: creating shops, recording subscription payments, helping shops, and keeping the system healthy.</p>
+</section>
+
+<section id="admin">
+  <h3>The admin pages</h3>
+  <p>Sign in at <code>/admin</code> with your platform admin email and password. The first admin is created on the server with <code>npm run create-platform-admin -- you@example.com "Your Name"</code>, after setting <code>PLATFORM_ADMIN_PASSWORD</code>.</p>
+  <div class="grid2">
+    <figure><img src="img/41-admin-login.jpg" alt="Platform admin sign-in" loading="lazy" width="800" height="868"><figcaption>Platform admin sign-in.</figcaption></figure>
+    <figure><img src="img/42-admin-shops.jpg" alt="Shops list with type, status and subscription end, and the Create a shop form" loading="lazy" width="800" height="868"><figcaption>All shops, and <strong>Create a shop</strong>.</figcaption></figure>
+  </div>
+  <h4>Create a shop</h4>
+  <ol class="steps">
+    <li>Fill in the shop name, address (or leave blank to use the name), type, and the owner's name, email and phone.</li>
+    <li>Start it on a free trial, or record the first payment (method, reference, amount, months, plan).</li>
+    <li>The owner receives the activation link. You can issue a new one from the shop's page.</li>
+  </ol>
+  <h4>A shop's page</h4>
+  <figure class="narrow"><img src="img/43-admin-shop.jpg" alt="One shop's admin page with Record payment and Support access" loading="lazy" width="800" height="868"><figcaption>One shop: plan and status, record a payment, support access and more.</figcaption></figure>
+  <ul>
+    <li><strong>Record payment</strong>: for shops that pay you by MoMo, transfer, cash or card terminal. Choose the plan and months; the end date moves forward.</li>
+    <li><strong>Support access</strong>: the owner can grant you a time-limited support session in their settings. In an emergency you can open access for 2 hours with a written reason; the owner is emailed and sees every page you open.</li>
+    <li><strong>Owner access</strong>: issue a new activation link, or reset the owner's two-step sign-in.</li>
+    <li><strong>Storefront</strong>: take a storefront down for breaking the terms (with a reason sent to the owner), and restore it.</li>
+    <li><strong>Suspend shop</strong>: stop a shop from being used, with a reason.</li>
+  </ul>
+  <p>Shops that pay online through Billing are renewed automatically when Paystack confirms the payment.</p>
+</section>
+
+<section id="launch">
+  <h3>Going live</h3>
+  <p>The full list is in <code>docs/launch-checklist.md</code>. In short:</p>
+  <ol class="steps">
+    <li><strong>Database</strong>: create a Neon Postgres database with point-in-time recovery, put its pooled address in <code>DATABASE_URL</code>, and run <code>npm run db:migrate</code>.</li>
+    <li><strong>Settings</strong> (Vercel → Environment Variables): <code>APP_URL</code> (https), <code>MFA_SECRET_KEY</code> (keep a copy safe), <code>CRON_SECRET</code>, <code>RESEND_API_KEY</code>, the four <code>R2_</code> photo storage settings, and ideally <code>SMS_API_KEY</code>, <code>PAYSTACK_SECRET_KEY</code>, <code>REPORT_EMAIL</code>, <code>ROOT_DOMAIN</code>. The server will not start without the required ones.</li>
+    <li><strong>Scheduled job</strong>: runs every 15 minutes (SMS, renewals, lapsed orders, webhooks, points). Needs Vercel Pro, or an outside scheduler.</li>
+    <li><strong>Paystack</strong>: set your platform webhook to <code>APP_URL/api/paystack/webhook</code>.</li>
+    <li><strong>Monitoring</strong>: an uptime monitor on <code>/api/health</code> (200 means healthy).</li>
+    <li><strong>Backups</strong>: <code>npm run db:backup</code> writes a backup file; keep it encrypted and away from the database. Practise a restore into an empty database with <code>npm run db:restore -- file --yes</code>.</li>
+    <li><strong>Pilot</strong>: run 2–3 friendly shops for a few weeks before selling widely.</li>
+  </ol>
+  <div class="note warn"><p>Backup files contain password hashes and encrypted secrets. Never put them in the code repository or a shared folder.</p></div>
+</section>
+
+<section class="part" id="limits">
+  <span class="tag">Reference</span>
+  <h2>Limits</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Plan</th><th class="n">Price a year</th><th class="n">Branches</th><th class="n">Tills</th><th class="n">Staff*</th><th class="n">Products</th><th class="n">SMS a month</th></tr></thead>
+    <tbody>
+      <tr><td>Free trial (14 days)</td><td class="n">free</td><td class="n">1</td><td class="n">2</td><td class="n">5</td><td class="n">500</td><td class="n">50</td></tr>
+      <tr><td>Starter</td><td class="n">GHS 1,800</td><td class="n">1</td><td class="n">2</td><td class="n">10</td><td class="n">2,000</td><td class="n">200</td></tr>
+      <tr><td>Standard</td><td class="n">GHS 3,600</td><td class="n">3</td><td class="n">6</td><td class="n">20</td><td class="n">5,000</td><td class="n">500</td></tr>
+      <tr><td>Pro</td><td class="n">GHS 7,200</td><td class="n">5</td><td class="n">15</td><td class="n">50</td><td class="n">20,000</td><td class="n">1,500</td></tr>
+    </tbody>
+  </table></div>
+  <p>* The owner counts toward the staff limit.</p>
+  <table class="stack"><thead><tr><th>What</th><th>Limit</th></tr></thead><tbody>
+    <tr><td>Product photos</td><td>5 per product, stored at about 30 KB each (shrunk on the phone)</td></tr>
+    <tr><td>Transfer screenshot (online orders)</td><td>Up to 200 KB, kept readable</td></tr>
+    <tr><td>Any one upload</td><td>10 MB before shrinking</td></tr>
+    <tr><td>CSV import</td><td>2,000 rows and 5 MB per file</td></tr>
+    <tr><td>Offline selling</td><td>Up to 72 hours since the till last connected</td></tr>
+    <tr><td>Till PIN session</td><td>12 hours</td></tr>
+    <tr><td>Exports</td><td>Up to a year per file</td></tr>
+    <tr><td>Storefront and order page</td><td>40 products per page</td></tr>
+    <tr><td>Online ordering</td><td>3 SMS codes an hour per phone; 5 orders an hour per phone</td></tr>
+    <tr><td>Promotional SMS</td><td>300 characters; never 9 pm – 7 am; opted-in customers only</td></tr>
+  </tbody></table>
+  <h4>Not available yet</h4>
+  <ul>
+    <li>GRA E-VAT (waiting for GRA access). VAT-registered shops keep their own GRA process for now.</li>
+    <li>Refunds of Paystack payments from inside the app (use the Paystack dashboard).</li>
+    <li>Online orders from a branch other than the first.</li>
+    <li>Automatic MoMo payment requests at the till (record MoMo with its reference).</li>
+  </ul>
+</section>
+
+<section id="trouble">
+  <h3>When something goes wrong</h3>
+  <table class="stack"><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody>
+    <tr><td>"This device is not registered as a till"</td><td>A manager opens Devices on that device and registers it.</td></tr>
+    <tr><td>PIN locked</td><td>A manager opens Staff → Manage and unlocks it.</td></tr>
+    <tr><td>Forgot password</td><td>Ask the owner (or, for the owner, the platform owner) for a new activation link.</td></tr>
+    <tr><td>"That stock is held for a layaway or online order"</td><td>The last units are reserved for a customer. Sell other stock, or finish or cancel that order.</td></tr>
+    <tr><td>"Not enough stock"</td><td>The shop blocks selling past zero. Receive the stock first, or a manager allows negative stock in Settings.</td></tr>
+    <tr><td>Paystack charge waiting a long time</td><td>The customer may not have finished on their phone. You can stop waiting; a payment that arrives later is still recorded.</td></tr>
+    <tr><td>"Paid, but this till has no open shift"</td><td>Open a shift; the sale is recorded on the next check.</td></tr>
+    <tr><td>Import says "Nothing was imported"</td><td>Read the line numbers listed, fix those rows, or tick "Skip rows with errors". Files over 2,000 rows must be split.</td></tr>
+    <tr><td>Items show "out of stock" online</td><td>Receive stock for them, or untick "Count stock for this item" if they are made to order.</td></tr>
+    <tr><td>Yellow bar: plan ending</td><td>The owner opens Billing and pays, or contacts the platform owner.</td></tr>
+  </tbody></table>
+</section>
+
+<section id="glossary">
+  <h3>Words used here</h3>
+  <table class="stack"><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody>
+    <tr><td>Till</td><td>A registered device used for selling; each has a code like T1.</td></tr>
+    <tr><td>Branch</td><td>One shop location; each has a code like B1.</td></tr>
+    <tr><td>SKU</td><td>Your own code for an item, used when there is no barcode.</td></tr>
+    <tr><td>Base unit</td><td>The smallest unit stock is counted in (one tablet, one piece).</td></tr>
+    <tr><td>Batch</td><td>A delivery of an item with one expiry date.</td></tr>
+    <tr><td>Business day</td><td>The trading day; it can end after midnight.</td></tr>
+    <tr><td>Storefront</td><td>The shop's public web page.</td></tr>
+    <tr><td>Layaway</td><td>Items held for a customer who pays in parts.</td></tr>
+    <tr><td>Store credit</td><td>Money a customer holds at the shop, spent like cash.</td></tr>
+    <tr><td>Paystack</td><td>The payment company used for card and MoMo payments.</td></tr>
+    <tr><td>Two-step sign-in</td><td>A second code from an authenticator app, as well as the password.</td></tr>
+  </tbody></table>
+  <footer>ADsmartshop user manual · 8 December 2026. Screens may differ slightly as the system is improved.</footer>
+</section>
+
+</main>
+</div>
+</body>
+</html>
