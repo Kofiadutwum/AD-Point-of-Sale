@@ -23,7 +23,7 @@ export function ReceiptBody({ r }: { r: ReceiptView }) {
       {r.lines.map((l, i) => (
         <div key={i}>
           <p>{l.name}</p>
-          <p className="flex justify-between"><span>{qty(l.quantity)} {l.unitName} × {formatCedis(l.unitPricePesewas)}</span><span>{formatCedis(l.totalPesewas)}</span></p>
+          <p className="flex flex-wrap justify-between gap-x-2"><span>{qty(l.quantity)} {l.unitName} × {formatCedis(l.unitPricePesewas)}</span><span className="ml-auto">{formatCedis(l.totalPesewas)}</span></p>
           {l.discountPesewas > 0 && <p className="pl-2">Discount −{formatCedis(l.discountPesewas)}</p>}
           {l.serials.length > 0 && <p className="pl-2">S/N {l.serials.join(', ')}</p>}
           {l.addOns.length > 0 && <p className="pl-2">+ {l.addOns.join(', ')}</p>}
@@ -31,18 +31,18 @@ export function ReceiptBody({ r }: { r: ReceiptView }) {
         </div>
       ))}
       <hr className="my-1 border-dashed border-black" />
-      <p className="flex justify-between"><span>Subtotal</span><span>{formatCedis(r.subtotalPesewas)}</span></p>
-      {r.discountPesewas > 0 && <p className="flex justify-between"><span>Discounts</span><span>−{formatCedis(r.discountPesewas)}</span></p>}
-      {r.taxPesewas > 0 && <p className="flex justify-between"><span>{r.taxMode === 'inclusive' ? 'Tax included' : 'Tax'}</span><span>{formatCedis(r.taxPesewas)}</span></p>}
-      {r.serviceChargePesewas > 0 && <p className="flex justify-between"><span>Service charge</span><span>{formatCedis(r.serviceChargePesewas)}</span></p>}
-      <p className="flex justify-between text-sm font-bold"><span>TOTAL</span><span>{formatCedis(r.totalPesewas)}</span></p>
-      {r.roundingPesewas !== 0 && <p className="flex justify-between"><span>Cash rounding</span><span>{formatCedis(r.roundingPesewas)}</span></p>}
+      <p className="flex flex-wrap justify-between gap-x-2"><span>Subtotal</span><span>{formatCedis(r.subtotalPesewas)}</span></p>
+      {r.discountPesewas > 0 && <p className="flex flex-wrap justify-between gap-x-2"><span>Discounts</span><span>−{formatCedis(r.discountPesewas)}</span></p>}
+      {r.taxPesewas > 0 && <p className="flex flex-wrap justify-between gap-x-2"><span>{r.taxMode === 'inclusive' ? 'Tax included' : 'Tax'}</span><span>{formatCedis(r.taxPesewas)}</span></p>}
+      {r.serviceChargePesewas > 0 && <p className="flex flex-wrap justify-between gap-x-2"><span>Service charge</span><span>{formatCedis(r.serviceChargePesewas)}</span></p>}
+      <p className="flex flex-wrap justify-between gap-x-2 text-sm font-bold"><span>TOTAL</span><span>{formatCedis(r.totalPesewas)}</span></p>
+      {r.roundingPesewas !== 0 && <p className="flex flex-wrap justify-between gap-x-2"><span>Cash rounding</span><span>{formatCedis(r.roundingPesewas)}</span></p>}
       {r.taxMode === 'inclusive' && r.taxPesewas > 0 && <p>Prices include tax</p>}
       <hr className="my-1 border-dashed border-black" />
       {r.payments.map((p, i) => (
-        <p key={i} className="flex justify-between"><span>{TENDER_LABELS[p.method]}{p.reference ? ` (${p.reference})` : ''}</span><span>{formatCedis(p.amountPesewas)}</span></p>
+        <p key={i} className="flex flex-wrap justify-between gap-x-2"><span>{TENDER_LABELS[p.method]}{p.reference ? ` (${p.reference})` : ''}</span><span className="ml-auto">{formatCedis(p.amountPesewas)}</span></p>
       ))}
-      {r.changeDuePesewas > 0 && <p className="flex justify-between"><span>Change</span><span>{formatCedis(r.changeDuePesewas)}</span></p>}
+      {r.changeDuePesewas > 0 && <p className="flex flex-wrap justify-between gap-x-2"><span>Change</span><span>{formatCedis(r.changeDuePesewas)}</span></p>}
       {r.giftCards?.map((g) => (
         <div key={g.code} className="my-1 flex flex-col items-center border border-dashed border-black p-1 text-center">
           <span className="font-semibold">Gift card {formatCedis(g.amountPesewas)}</span>

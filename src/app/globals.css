@@ -25,6 +25,12 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* plain report and list tables: keep columns apart; a cell's own padding classes still win */
+@layer base {
+  th, td { padding-block: 0.25rem; padding-inline-end: 1rem; }
+  th:last-child, td:last-child { padding-inline-end: 0; }
+}
+
 /* landing page: headline and intro rise in on load, one after another */
 @keyframes landing-rise {
   from { opacity: 0; transform: translateY(24px); }
